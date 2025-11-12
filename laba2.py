@@ -1,72 +1,63 @@
 import re
 import urllib.request
 
-
 expression = r'(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d'
 
 
-def CorrectTime(s):
+def correct_time(a):
 
-    return re.fullmatch(expression, s)
+    return re.fullmatch(expression, a)
 
 
-def FindInUrl(s):
+def find_in_url(url):
 
-    req = urllib.request.Request(s, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req) as response:
+        web = response.read().decode('utf-8', errors='ignore')
 
-    with urllib.request.urlopen(req) as r:
-        web = r.read().decode('utf-8', errors='ignore')
-
-    found =  sorted(re.findall(expression, web)) 
-
+    found = sorted(re.findall(expression, web))
     return found
 
 
-def FindInFile(s):
+def find_in_file(str):
 
-    with open(s, "r", encoding="utf-8") as f:
-        text = f.read()
+    with open(str, "r", encoding="utf-8") as file:
+        text = file.read()
 
     found = re.findall(expression, text)
-
     return found
 
 
 if __name__ == "__main__":
-
+    
     choice = input("1 — проверить ввод, 2 — поиск по URL, 3 — поиск в файле: ")
 
     if choice == "1":
-        s = input("Введите время (ЧЧ:ММ:СС): ")
-
-        if CorrectTime(s):
+        a = input("Введите время (ЧЧ:ММ:СС): ")
+        if correct_time(a):
             print("Корректно")
         else:
             print("Некорректно")
 
     elif choice == "2":
-
-        s = input("Введите URL: ")
-
-        if FindInUrl(s):
+        a = input("Введите URL: ")
+        times = find_in_url(a)
+        if times:
             print("Найденные времена:")
-            for i in set(FindInUrl(s)):
-                print(i)
+            for t in set(times):
+                print(t)
         else:
             print("Времена не найдены")
 
     elif choice == "3":
-
-        s = input("Введите путь к файлу: ")
-
-        if FindInFile(s):
+        a = input("Введите путь к файлу: ")
+        times = find_in_file(a)
+        if times:
             print("Найденные времена:")
-            for i in set(FindInFile(s)):
-                print(i)
+            for t in set(times):
+                print(t)
         else:
             print("Времена не найдены.")
-        
-    else: 
+
+    else:
         print("Конец")
-
-
