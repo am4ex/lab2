@@ -25,12 +25,11 @@ class TestTimeCheck(unittest.TestCase):
 
 
     def test_find_in_file(self):
-        text = "Время: 12:34:56\nЕще: 23:59:59\nНеправильное: 25:00:00"
 
-        with open("text_for_test.txt", "w", encoding="utf-8") as f:
-            f.write(text)
+        with open("labsOnPython2/text_for_test.txt", "r", encoding="utf-8") as file:
+            text = file.read()
 
-        result = find_in_file("text_for_test.txt")
+        result = find_in_file("labsOnPython2/text_for_test.txt")
         self.assertIn("12:34:56", result)
         self.assertIn("23:59:59", result)
         self.assertNotIn("25:00:00", result)
@@ -38,10 +37,10 @@ class TestTimeCheck(unittest.TestCase):
 
     def test_find_in_file_empty(self):
 
-        with open("temp_empty.txt", "w", encoding="utf-8") as f:
+        with open("file_empty.txt", "w", encoding="utf-8") as f:
             f.write("В этом файле нет времени")
 
-        result = find_in_file("temp_empty.txt")
+        result = find_in_file("file_empty.txt")
         self.assertEqual(result, [])
 
 
